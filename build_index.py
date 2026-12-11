@@ -665,7 +665,7 @@ __FIO_PANELS__
               Read the wiki
             </a>
           </div>
-          <a class="scroll-cue" href="#recent-activity" aria-label="Scroll to recent activity">
+          <a class="scroll-cue" href="#season-4" aria-label="Scroll to Season 4">
             <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
           </a>
         </div>
