@@ -301,16 +301,31 @@ a{color:inherit;text-decoration:none}
 
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:96px 24px 80px;position:relative;animation:enter .5s var(--ease) both}
-.emblem{height:152px;width:auto;max-width:70vw;object-fit:contain;margin-bottom:32px}
-.status{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px;border-radius:17px;
-  border:1px solid rgba(255,143,200,.35);background:rgba(214,51,132,.14);
-  font-size:15px;font-weight:500;color:var(--snow)}
-.status b{font-weight:600;color:var(--pink)}
-.status-dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.status-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pink);animation:ping 2s var(--ease) infinite}
-@keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.6);opacity:0}}
+/* top navigation */
+.nav{position:sticky;top:0;z-index:10;height:64px;margin-bottom:-64px;display:flex;align-items:center;gap:32px;
+  padding:0 40px;border-bottom:1px solid transparent;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.nav.scrolled{background:rgba(10,8,24,.92);border-bottom-color:var(--hairline)}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.nav-brand img{height:26px;width:auto}
+.nav-links{display:flex;gap:4px;margin-left:8px}
+.nav-links a{height:32px;display:flex;align-items:center;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500;color:var(--text-2);
+  transition:color .15s var(--ease),background-color .15s var(--ease)}
+.nav-links a:hover{color:var(--snow);background:rgba(243,238,251,.06)}
+.nav-cta{margin-left:auto;height:34px;display:flex;align-items:center;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;
+  background:var(--snow);color:#140d26;transition:background-color .15s var(--ease)}
+.nav-cta:hover{background:#fff}
+#everest [id]{scroll-margin-top:80px}
+
+/* announcement link above the headline */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:15px;line-height:20px;color:var(--text-2);transition:color .15s var(--ease)}
+.eyebrow .div{width:1px;height:14px;background:rgba(243,238,251,.25)}
+.eyebrow b{font-weight:500;color:var(--snow)}
+.eyebrow svg{width:16px;height:16px;fill:var(--pink);margin-left:-4px;transition:transform .15s var(--ease)}
+.eyebrow:hover{color:var(--snow)}
+.eyebrow:hover svg{transform:translateX(3px)}
 .wordmark{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(4.5rem,12vw,9rem);
-  line-height:.95;letter-spacing:-.035em;color:var(--snow);margin-top:20px}
+  line-height:.95;letter-spacing:-.035em;color:var(--snow);margin-top:24px}
 .wordmark .dot{background:linear-gradient(180deg,#ff5fa8 20%,#ff9a5a 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{max-width:36rem;color:var(--text-2);font-size:19px;line-height:30px;margin-top:24px}
 .hero-btns{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
@@ -521,9 +536,15 @@ body.viewing{overflow:hidden}
   .flag-right{border-radius:14px 0 0 14px}
   .flag-left .lbl,.flag-right .lbl,.flag-left>svg,.flag-right>svg{display:none}
   .flag .flag-icon{display:block;width:30px;height:30px;object-fit:contain;border-radius:6px}
-  .hero{padding:64px 16px 72px}
-  .emblem{height:112px;margin-bottom:24px}
-  .status{font-size:14px}
+  .flag{top:auto;bottom:20px;transform:none}
+  .flag-left:hover{transform:translateX(3px)}
+  .flag-right:hover{transform:translateX(-3px)}
+  .flag-left.hidden{transform:translateX(-115%)}
+  .flag-right.hidden{transform:translateX(115%)}
+  .hero{padding:96px 16px 72px}
+  .nav{padding:0 16px;gap:16px}
+  .nav-links{display:none}
+  .eyebrow{font-size:14px;gap:10px}
   .wordmark{font-size:clamp(3.5rem,18vw,5rem)}
   .tagline{font-size:17px;line-height:26px}
   .section,#everest .browser{padding:48px 16px 0}
@@ -567,9 +588,20 @@ __FIO_PANELS__
     <section class="world" id="everest">
       <div class="everest-inner">
 
-        <div class="hero">
-          <img class="emblem" src="everestlogo.png" alt="Everest logo">
-          <div class="status"><span class="status-dot" aria-hidden="true"></span>Currently casting for <b>S4: Leonida</b></div>
+        <header class="nav" id="nav">
+          <a class="nav-brand" href="#top"><img src="everestlogo.png" alt="">Everest</a>
+          <nav class="nav-links" aria-label="Sections">
+            <a href="#recent-activity">Recent</a>
+            <a href="#about">About</a>
+            <a href="#everest-archives">Seasons</a>
+            <a href="#sequester-browser">Sequesters</a>
+            <a href="https://everestpedia.org" target="_blank" rel="noopener">Wiki</a>
+          </nav>
+          <a class="nav-cta" href="https://discord.gg/everest-org" target="_blank" rel="noopener">Join the server</a>
+        </header>
+
+        <div class="hero" id="top">
+          <a class="eyebrow" href="https://discord.gg/everest-org" target="_blank" rel="noopener">Now casting<span class="div" aria-hidden="true"></span><b>Season 4: Leonida</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a>
           <h1 class="wordmark">Everest<span class="dot">.</span></h1>
           <p class="tagline">An official spinoff of the Fiovivor series, running competitive Survivor seasons, sequesters and side games on Discord.</p>
           <div class="hero-btns">
@@ -606,7 +638,7 @@ __FIO_PANELS__
           </div>
         </section>
 
-        <div class="section about">
+        <div class="section about" id="about">
           <div class="about-block">
             <h2 class="section-h">What is Everest</h2>
             <p><b>Everest</b> is a collaborative ORG server founded by <span class="name">Fio</span>, alongside executive producers <span class="name">fishpog</span> and <span class="name">Mike</span>.</p>
@@ -700,6 +732,11 @@ function attachFlagAutohide(world, flag){
   }, {passive:true});
 }
 attachFlagAutohide(document.getElementById('everest'), toFio);
+(function(){
+  var w = document.getElementById('everest'), nav = document.getElementById('nav');
+  function f(){ nav.classList.toggle('scrolled', w.scrollTop > 8); }
+  w.addEventListener('scroll', f, {passive:true}); f();
+})();
 attachFlagAutohide(document.getElementById('fiovivor'), toEverest);
 
 // toast + everest season tabs
