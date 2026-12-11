@@ -317,13 +317,42 @@ a{color:inherit;text-decoration:none}
 .nav-cta:hover{background:#fff}
 #everest [id]{scroll-margin-top:80px}
 
-/* announcement link above the headline */
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:15px;line-height:20px;color:var(--text-2);transition:color .15s var(--ease)}
-.eyebrow .div{width:1px;height:14px;background:rgba(243,238,251,.25)}
-.eyebrow b{font-weight:500;color:var(--snow)}
-.eyebrow svg{width:16px;height:16px;fill:var(--pink);margin-left:-4px;transition:transform .15s var(--ease)}
-.eyebrow:hover{color:var(--snow)}
-.eyebrow:hover svg{transform:translateX(3px)}
+/* announcement chip above the headline */
+.announce{display:inline-flex;align-items:center;gap:12px;height:42px;padding:4px 12px 4px 4px;border-radius:10px;
+  border:1px solid rgba(243,238,251,.14);background:rgba(10,8,24,.55);font-size:14px;line-height:20px;color:var(--text-2);
+  transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.announce img{display:block;width:52px;height:32px;object-fit:cover;border-radius:6px}
+.announce b{font-weight:600;color:var(--snow)}
+.announce svg{display:block;width:16px;height:16px;fill:var(--pink);transition:transform .15s var(--ease)}
+.announce:hover{border-color:rgba(255,143,200,.45);background:rgba(20,12,40,.7)}
+.announce:hover svg{transform:translateX(2px)}
+
+/* season 4 feature */
+.s4{perspective:1400px;margin-top:24px}
+.s4-card{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border-radius:16px;padding:1px;
+  background:linear-gradient(135deg,#5b4fd6 0%,#c43cb0 45%,#ff7a9a 75%,#ffae6b 100%);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease);will-change:transform}
+.s4-card.tilting{transition:transform .08s linear}
+.s4-art{position:relative;overflow:hidden;border-radius:15px 0 0 15px;background:#2a1a4a}
+.s4-art img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s var(--ease)}
+.s4-card:hover .s4-art img{transform:scale(1.05)}
+.s4-art::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%)}
+.s4-card:hover .s4-art::after{opacity:1}
+.s4-info{display:flex;flex-direction:column;justify-content:center;padding:32px;border-radius:0 15px 15px 0;
+  background:linear-gradient(160deg,#21143f 0%,#1a1030 55%,#2a1230 100%)}
+.s4-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--pink)}
+.s4-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.s4-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(2.25rem,4vw,3rem);line-height:1.05;
+  letter-spacing:-.025em;margin-top:12px;color:var(--snow)}
+.s4-sub{font-size:15px;color:var(--text-2);margin-top:4px}
+.s4-copy{font-size:16px;line-height:1.6;color:#cdc6e0;margin-top:16px}
+.s4-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){
+  .s4-card{grid-template-columns:1fr}
+  .s4-art{border-radius:15px 15px 0 0;aspect-ratio:1.5625}
+  .s4-info{border-radius:0 0 15px 15px;padding:24px}
+}
 .wordmark{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(4.5rem,12vw,9rem);
   line-height:.95;letter-spacing:-.035em;color:var(--snow);margin-top:24px}
 .wordmark .dot{background:linear-gradient(180deg,#ff5fa8 20%,#ff9a5a 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -544,7 +573,7 @@ body.viewing{overflow:hidden}
   .hero{padding:96px 16px 72px}
   .nav{padding:0 16px;gap:16px}
   .nav-links{display:none}
-  .eyebrow{font-size:14px;gap:10px}
+  .announce{font-size:13px;gap:10px}
   .wordmark{font-size:clamp(3.5rem,18vw,5rem)}
   .tagline{font-size:17px;line-height:26px}
   .section,#everest .browser{padding:48px 16px 0}
@@ -591,6 +620,7 @@ __FIO_PANELS__
         <header class="nav" id="nav">
           <a class="nav-brand" href="#top"><img src="everestlogo.png" alt="">Everest</a>
           <nav class="nav-links" aria-label="Sections">
+            <a href="#season-4">Season 4</a>
             <a href="#recent-activity">Recent</a>
             <a href="#about">About</a>
             <a href="#everest-archives">Seasons</a>
@@ -601,7 +631,7 @@ __FIO_PANELS__
         </header>
 
         <div class="hero" id="top">
-          <a class="eyebrow" href="https://discord.gg/everest-org" target="_blank" rel="noopener">Now casting<span class="div" aria-hidden="true"></span><b>Season 4: Leonida</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a>
+          <a class="announce" href="#season-4"><img src="s4-leonida-thumb.jpg" alt=""><span>Now casting <b>Season 4: Leonida</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 6.3 8 7.6l4.4 4.4L8 16.4l1.3 1.3 5.7-5.7z"/></svg></a>
           <h1 class="wordmark">Everest<span class="dot">.</span></h1>
           <p class="tagline">An official spinoff of the Fiovivor series, running competitive Survivor seasons, sequesters and side games on Discord.</p>
           <div class="hero-btns">
@@ -618,6 +648,24 @@ __FIO_PANELS__
             <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
           </a>
         </div>
+
+        <section class="section" id="season-4">
+          <h2 class="section-h">Season 4</h2>
+          <div class="s4">
+            <div class="s4-card" id="s4-card">
+              <div class="s4-art"><img src="s4-leonida.jpg" alt="Everest Season 4: Leonida logo" loading="lazy"></div>
+              <div class="s4-info">
+                <p class="s4-label">Casting now open</p>
+                <h3 class="s4-title">Leonida</h3>
+                <p class="s4-sub">Everest Survivor, Season 4</p>
+                <p class="s4-copy">Our fourth Survivor season heads to Leonida. Outwit, outplay, outlast under the sunset.</p>
+                <div class="s4-actions">
+                  <a class="btn btn-primary" href="https://discord.gg/everest-org" target="_blank" rel="noopener">Join the server to apply</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section class="section" id="recent-activity">
           <h2 class="section-h">Recent activity</h2>
@@ -732,6 +780,21 @@ function attachFlagAutohide(world, flag){
   }, {passive:true});
 }
 attachFlagAutohide(document.getElementById('everest'), toFio);
+(function(){
+  var card = document.getElementById('s4-card');
+  if(!card || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  card.addEventListener('pointermove', function(e){
+    var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add('tilting');
+    card.style.setProperty('--ry', ((x - .5) * 6).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg');
+    card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  });
+  card.addEventListener('pointerleave', function(){
+    card.classList.remove('tilting'); card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg');
+  });
+})();
 (function(){
   var w = document.getElementById('everest'), nav = document.getElementById('nav');
   function f(){ nav.classList.toggle('scrolled', w.scrollTop > 8); }
