@@ -327,15 +327,6 @@ a{color:inherit;text-decoration:none}
 .nav-cta:hover{background:#fff}
 #everest [id]{scroll-margin-top:80px}
 
-/* announcement chip above the headline */
-.announce{display:inline-flex;align-items:center;gap:12px;height:42px;padding:4px 12px 4px 4px;border-radius:10px;
-  border:1px solid rgba(243,238,251,.14);background:rgba(10,8,24,.55);font-size:14px;line-height:20px;color:var(--text-2);
-  transition:border-color .15s var(--ease),background-color .15s var(--ease)}
-.announce img{display:block;width:52px;height:32px;object-fit:cover;border-radius:6px}
-.announce b{font-weight:600;color:var(--snow)}
-.announce svg{display:block;width:16px;height:16px;fill:var(--pink);transition:transform .15s var(--ease)}
-.announce:hover{border-color:rgba(255,143,200,.45);background:rgba(20,12,40,.7)}
-.announce:hover svg{transform:translateX(2px)}
 
 /* season 4 feature */
 .s4{perspective:1400px;margin-top:24px}
@@ -386,7 +377,7 @@ a{color:inherit;text-decoration:none}
   .s4-tl time{margin-top:0}
 }
 .wordmark{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(4.5rem,12vw,9rem);
-  line-height:.95;letter-spacing:-.035em;color:var(--snow);margin-top:24px}
+  line-height:.95;letter-spacing:-.035em;color:var(--snow)}
 .wordmark .dot{background:linear-gradient(180deg,#ff5fa8 20%,#ff9a5a 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{max-width:36rem;color:var(--text-2);font-size:19px;line-height:30px;margin-top:24px}
 .hero-btns{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
@@ -605,7 +596,6 @@ body.viewing{overflow:hidden}
   .hero{padding:96px 16px 72px}
   .nav{padding:0 16px;gap:16px}
   .nav-links{display:none}
-  .announce{font-size:13px;gap:10px}
   .wordmark{font-size:clamp(3.5rem,18vw,5rem)}
   .tagline{font-size:17px;line-height:26px}
   .section,#everest .browser{padding:48px 16px 0}
@@ -663,7 +653,6 @@ __FIO_PANELS__
         </header>
 
         <div class="hero" id="top">
-          <a class="announce" href="#season-4"><img src="s4-leonida-thumb.jpg" alt=""><span>Now casting <b>Season 4: Leonida</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 6.3 8 7.6l4.4 4.4L8 16.4l1.3 1.3 5.7-5.7z"/></svg></a>
           <h1 class="wordmark">Everest<span class="dot">.</span></h1>
           <p class="tagline">An official spinoff of the Fiovivor series, running competitive Survivor seasons, sequesters and side games on Discord.</p>
           <div class="hero-btns">
