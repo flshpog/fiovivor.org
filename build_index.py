@@ -298,8 +298,8 @@ a{color:inherit;text-decoration:none}
 .track{display:flex;width:200vw;height:100vh;transform:translateX(-100vw);transition:transform .8s cubic-bezier(.76,0,.24,1)}
 .track.show-fio{transform:translateX(0)}
 .world{width:100vw;min-width:0;height:100vh;overflow-y:auto;overflow-x:hidden;position:relative;scroll-behavior:smooth}
-.world::-webkit-scrollbar{width:10px}
-.world::-webkit-scrollbar-thumb{background:#2d2750;border-radius:6px}
+.world{scrollbar-width:none;-ms-overflow-style:none}
+.world::-webkit-scrollbar{display:none}
 
 /* ---------- EVEREST ---------- */
 /* snow falls behind the content: canvas at z 0, viewport at z 1, Everest world transparent */
