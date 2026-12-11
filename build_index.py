@@ -258,7 +258,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Everest</title>
 <meta name="description" content="Now casting Everest Season 4: Leonida. A Discord ORG community home to competitive Survivor, Sequesters, Big Brother and more.">
-<meta property="og:title" content="Everest Season 4: Leonida 🌴">
+<meta property="og:title" content="Everest Season 4: Leonida">
 <meta property="og:description" content="Step into the sun-soaked state of Leonida in the classic game of Survivor! Stack up on cash, dodge the cops, and pull off the heist of a lifetime for an unforgettable adventure through the Keys!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiovivor.org/">
@@ -266,7 +266,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1024">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Everest Season 4: Leonida 🌴">
+<meta name="twitter:title" content="Everest Season 4: Leonida">
 <meta name="twitter:description" content="Step into the sun-soaked state of Leonida in the classic game of Survivor! Stack up on cash, dodge the cops, and pull off the heist of a lifetime for an unforgettable adventure through the Keys!">
 <meta name="twitter:image" content="https://fiovivor.org/s4-leonida.jpg">
 <meta name="theme-color" content="#d63384">
