@@ -343,25 +343,47 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(135deg,#5b4fd6 0%,#c43cb0 45%,#ff7a9a 75%,#ffae6b 100%);
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease);will-change:transform}
 .s4-card.tilting{transition:transform .08s linear}
-.s4-art{position:relative;overflow:hidden;border-radius:15px 0 0 15px;background:#2a1a4a}
+.s4-art{position:relative;overflow:hidden;border-radius:15px 0 0 0;background:#2a1a4a}
 .s4-art img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s var(--ease)}
 .s4-card:hover .s4-art img{transform:scale(1.05)}
 .s4-art::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);
   background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%)}
 .s4-card:hover .s4-art::after{opacity:1}
-.s4-info{display:flex;flex-direction:column;justify-content:center;padding:32px;border-radius:0 15px 15px 0;
+.s4-info{display:flex;flex-direction:column;justify-content:center;padding:32px;border-radius:0 15px 0 0;
   background:linear-gradient(160deg,#21143f 0%,#1a1030 55%,#2a1230 100%)}
-.s4-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--pink)}
-.s4-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+/* season 4 timeline strip */
+.s4-tl{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);padding:24px 32px 22px;
+  border-radius:0 0 15px 15px;background:#150d29;border-top:1px solid rgba(255,143,200,.18)}
+.s4-tl li{position:relative;padding-top:22px}
+.s4-tl li::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:rgba(243,238,251,.12)}
+.s4-tl li:first-child::before{left:5px}
+.s4-tl li:last-child::before{right:auto;width:6px}
+.s4-tl li.done::before,.s4-tl li.now::before{background:linear-gradient(90deg,#c43cb0,#ff7a9a)}
+.s4-tl li.now::before{right:auto;width:6px}
+.s4-tl .dot{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#150d29;border:2px solid rgba(243,238,251,.3)}
+.s4-tl li.done .dot{background:#d63384;border-color:#d63384}
+.s4-tl li.now .dot{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,143,200,.2)}
+.s4-tl .lbl{display:block;font-size:13px;line-height:18px;color:var(--muted)}
+.s4-tl time{display:block;margin-top:2px;font-family:var(--mono);font-size:14px;line-height:20px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.s4-tl li.now .lbl{color:var(--pink)}
+.s4-tl li.now time{color:var(--snow)}
 .s4-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(2.25rem,4vw,3rem);line-height:1.05;
-  letter-spacing:-.025em;margin-top:12px;color:var(--snow)}
+  letter-spacing:-.025em;color:var(--snow)}
 .s4-sub{font-size:15px;color:var(--text-2);margin-top:4px}
 .s4-copy{font-size:16px;line-height:1.6;color:#cdc6e0;margin-top:16px}
 .s4-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){
   .s4-card{grid-template-columns:1fr}
   .s4-art{border-radius:15px 15px 0 0;aspect-ratio:1.5625}
-  .s4-info{border-radius:0 0 15px 15px;padding:24px}
+  .s4-info{border-radius:0;padding:24px}
+  .s4-tl{grid-template-columns:1fr;padding:20px 24px;gap:0}
+  .s4-tl li{padding:0 0 16px 26px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .s4-tl li:last-child{padding-bottom:0}
+  .s4-tl li::before,.s4-tl li:first-child::before,.s4-tl li.now::before{top:12px;bottom:-2px;left:5px;right:auto;width:2px;height:auto}
+  .s4-tl li:last-child::before{display:none}
+  .s4-tl li.now::before{background:rgba(243,238,251,.12)}
+  .s4-tl .dot{top:3px}
+  .s4-tl time{margin-top:0}
 }
 .wordmark{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(4.5rem,12vw,9rem);
   line-height:.95;letter-spacing:-.035em;color:var(--snow);margin-top:24px}
@@ -665,7 +687,6 @@ __FIO_PANELS__
             <div class="s4-card" id="s4-card">
               <div class="s4-art"><img src="s4-leonida.jpg" alt="Everest Season 4: Leonida logo" loading="lazy"></div>
               <div class="s4-info">
-                <p class="s4-label">Casting now open</p>
                 <h3 class="s4-title">Leonida</h3>
                 <p class="s4-sub">Everest Survivor, Season 4</p>
                 <p class="s4-copy">Step into the sun-soaked state of Leonida in the classic game of Survivor! Stack up on cash, dodge the cops, and pull off the heist of a lifetime for an unforgettable adventure through the Keys!</p>
@@ -673,6 +694,13 @@ __FIO_PANELS__
                   <a class="btn btn-primary" href="https://discord.gg/everest-org" target="_blank" rel="noopener">Join the server to apply</a>
                 </div>
               </div>
+              <ol class="s4-tl" id="s4-tl" aria-label="Season 4 timeline">
+                <li data-date="2026-12-01"><span class="dot"></span><span class="lbl">Apps open</span><time datetime="2026-12-01">Dec 1</time></li>
+                <li data-date="2027-01-13"><span class="dot"></span><span class="lbl">Apps close</span><time datetime="2027-01-13">Jan 13</time></li>
+                <li data-date="2027-01-14"><span class="dot"></span><span class="lbl">Casting</span><time datetime="2027-01-14">Jan 14</time></li>
+                <li data-date="2027-01-15"><span class="dot"></span><span class="lbl">Marooning</span><time datetime="2027-01-15">Jan 15</time></li>
+                <li data-date="2027-02-25"><span class="dot"></span><span class="lbl">FTC / Reunion</span><time datetime="2027-02-25">Feb 25</time></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -790,6 +818,12 @@ function attachFlagAutohide(world, flag){
   }, {passive:true});
 }
 attachFlagAutohide(document.getElementById('everest'), toFio);
+(function(){
+  // mark finished steps and the current one on the Season 4 timeline
+  var items = document.querySelectorAll('#s4-tl li'), today = new Date(), cur = -1;
+  items.forEach(function(li, i){ var d = new Date(li.dataset.date + 'T00:00:00'); if(d <= today) cur = i; });
+  items.forEach(function(li, i){ if(i < cur) li.classList.add('done'); else if(i === cur) li.classList.add('now'); });
+})();
 (function(){
   var card = document.getElementById('s4-card');
   if(!card || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
